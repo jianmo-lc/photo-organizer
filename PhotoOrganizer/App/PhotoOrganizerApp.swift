@@ -1,4 +1,5 @@
 import SwiftUI
+import SwiftData
 
 @main
 struct PhotoOrganizerApp: App {
@@ -6,5 +7,10 @@ struct PhotoOrganizerApp: App {
         WindowGroup {
             HomeView()
         }
+        .modelContainer(for: [
+            ScanResult.self,
+            SimilarPhotoGroup.self,
+            ScreenshotRecord.self
+        ])
     }
 }
